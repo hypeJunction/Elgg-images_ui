@@ -1,6 +1,5 @@
 {
     "name": "hypejunction/images_ui",
-    "version": "4.0.0",
     "type": "elgg-plugin",
     "description": "Images API",
     "homepage": "http://hypejunction.com",
