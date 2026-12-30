@@ -36,7 +36,11 @@ $body = elgg_view('output/longtext', [
 	'value' => $entity->description
 		]);
 
-$mimetype = $entity->mimetype ? : $entity->detectMimeType();
+$mimetype = $entity->mimetype;
+if (!$mimetype) {
+	$path = $entity->getFilenameOnFilestore();
+	$mimetype = is_file($path) ? mime_content_type($path) : 'application/octet-stream';
+}
 list($basetype, $subtype) = explode('/', $mimetype);
 
 $extra = '';
